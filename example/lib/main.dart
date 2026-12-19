@@ -8,12 +8,10 @@ class PlannerExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'Floor Planner',
-        theme: ThemeData(
-          colorSchemeSeed: const Color(0xff1465d8),
-        ),
-        home: const PlannerScreen(),
-      );
+    title: 'Floor Planner',
+    theme: ThemeData(colorSchemeSeed: const Color(0xff1465d8)),
+    home: const PlannerScreen(),
+  );
 }
 
 class PlannerScreen extends StatefulWidget {
@@ -31,20 +29,39 @@ class _PlannerScreenState extends State<PlannerScreen> {
   void initState() {
     super.initState();
     _controller = FloorPlanController(
-      plan: FloorPlan(width: 640, height: 480, items: [
-        PlanItem(
-          id: 'room', label: 'Living room', kind: PlanItemKind.room,
-          x: 20, y: 20, width: 600, height: 440,
-        ),
-        PlanItem(
-          id: 'sofa', label: 'Sofa', kind: PlanItemKind.furniture,
-          x: 60, y: 60, width: 180, height: 80,
-        ),
-        PlanItem(
-          id: 'table', label: 'Table', kind: PlanItemKind.furniture,
-          x: 280, y: 200, width: 120, height: 80,
-        ),
-      ]),
+      plan: FloorPlan(
+        width: 640,
+        height: 480,
+        items: [
+          PlanItem(
+            id: 'room',
+            label: 'Living room',
+            kind: PlanItemKind.room,
+            x: 20,
+            y: 20,
+            width: 600,
+            height: 440,
+          ),
+          PlanItem(
+            id: 'sofa',
+            label: 'Sofa',
+            kind: PlanItemKind.furniture,
+            x: 60,
+            y: 60,
+            width: 180,
+            height: 80,
+          ),
+          PlanItem(
+            id: 'table',
+            label: 'Table',
+            kind: PlanItemKind.furniture,
+            x: 280,
+            y: 200,
+            width: 120,
+            height: 80,
+          ),
+        ],
+      ),
     );
   }
 
@@ -65,16 +82,21 @@ class _PlannerScreenState extends State<PlannerScreen> {
     } while (_controller.plan.items.any((item) => item.id == id));
     _controller.addItem(
       PlanItem(
-        id: id, label: 'Cabinet', kind: PlanItemKind.furniture,
-        x: 0, y: 0, width: 120, height: 60,
+        id: id,
+        label: 'Cabinet',
+        kind: PlanItemKind.furniture,
+        x: 0,
+        y: 0,
+        width: 120,
+        height: 60,
       ),
     );
   }
 
   void _showMessage(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _showJson() async {
@@ -118,61 +140,61 @@ class _PlannerScreenState extends State<PlannerScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Floor Planner')),
-        body: SafeArea(
-          child: AnimatedBuilder(
-            animation: _controller,
-            builder: (context, _) => Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+    appBar: AppBar(title: const Text('Floor Planner')),
+    body: SafeArea(
+      child: AnimatedBuilder(
+        animation: _controller,
+        builder: (context, _) => Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                _controller.selectedItem == null
+                    ? 'Tap or drag an item to edit your plan.'
+                    : 'Selected: ${_controller.selectedItem!.label}',
+              ),
+              const SizedBox(height: 12),
+              Expanded(child: FloorPlanCanvas(controller: _controller)),
+              const SizedBox(height: 16),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
                 children: [
-                  Text(
-                    _controller.selectedItem == null
-                        ? 'Tap or drag an item to edit your plan.'
-                        : 'Selected: ${_controller.selectedItem!.label}',
+                  FilledButton.icon(
+                    onPressed: _addFurniture,
+                    icon: const Icon(Icons.add),
+                    label: const Text('Add furniture'),
                   ),
-                  const SizedBox(height: 12),
-                  Expanded(child: FloorPlanCanvas(controller: _controller)),
-                  const SizedBox(height: 16),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      FilledButton.icon(
-                        onPressed: _addFurniture,
-                        icon: const Icon(Icons.add),
-                        label: const Text('Add furniture'),
-                      ),
-                      OutlinedButton.icon(
-                        onPressed: _controller.selectedItem == null
-                            ? null
-                            : () {
-                                if (!_controller.rotateSelected()) {
-                                  _showMessage('Not enough space to rotate.');
-                                }
-                              },
-                        icon: const Icon(Icons.rotate_right),
-                        label: const Text('Rotate'),
-                      ),
-                      OutlinedButton.icon(
-                        onPressed: _controller.selectedItem == null
-                            ? null
-                            : _controller.deleteSelected,
-                        icon: const Icon(Icons.delete_outline),
-                        label: const Text('Delete'),
-                      ),
-                      OutlinedButton.icon(
-                        onPressed: _showJson,
-                        icon: const Icon(Icons.code),
-                        label: const Text('JSON'),
-                      ),
-                    ],
+                  OutlinedButton.icon(
+                    onPressed: _controller.selectedItem == null
+                        ? null
+                        : () {
+                            if (!_controller.rotateSelected()) {
+                              _showMessage('Not enough space to rotate.');
+                            }
+                          },
+                    icon: const Icon(Icons.rotate_right),
+                    label: const Text('Rotate'),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: _controller.selectedItem == null
+                        ? null
+                        : _controller.deleteSelected,
+                    icon: const Icon(Icons.delete_outline),
+                    label: const Text('Delete'),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: _showJson,
+                    icon: const Icon(Icons.code),
+                    label: const Text('JSON'),
                   ),
                 ],
               ),
-            ),
+            ],
           ),
         ),
-      );
+      ),
+    ),
+  );
 }

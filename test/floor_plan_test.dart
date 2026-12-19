@@ -1,10 +1,14 @@
 import 'package:flutter_floor_planner/flutter_floor_planner.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-PlanItem item({String id = 'table', double x = 20, double y = 20}) =>
-    PlanItem(
-      id: id, label: 'Table', kind: PlanItemKind.furniture,
-      x: x, y: y, width: 80, height: 40,
+PlanItem item({String id = 'table', double x = 20, double y = 20}) => PlanItem(
+      id: id,
+      label: 'Table',
+      kind: PlanItemKind.furniture,
+      x: x,
+      y: y,
+      width: 80,
+      height: 40,
     );
 
 void main() {
@@ -72,11 +76,17 @@ void main() {
   test('rotation that cannot fit leaves the original unchanged', () {
     final small = FloorPlanController(
       plan: FloorPlan(
-        width: 130, height: 60,
+        width: 130,
+        height: 60,
         items: [
           PlanItem(
-            id: 'long', label: 'Long', kind: PlanItemKind.furniture,
-            x: 0, y: 0, width: 120, height: 40,
+            id: 'long',
+            label: 'Long',
+            kind: PlanItemKind.furniture,
+            x: 0,
+            y: 0,
+            width: 120,
+            height: 40,
           ),
         ],
       ),

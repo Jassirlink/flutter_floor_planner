@@ -21,8 +21,14 @@ class PlanItem {
     if (id.trim().isEmpty || label.trim().isEmpty) {
       throw ArgumentError('Item ID and label must not be empty.');
     }
-    if (!x.isFinite || !y.isFinite || x < 0 || y < 0 ||
-        !width.isFinite || !height.isFinite || width <= 0 || height <= 0) {
+    if (!x.isFinite ||
+        !y.isFinite ||
+        x < 0 ||
+        y < 0 ||
+        !width.isFinite ||
+        !height.isFinite ||
+        width <= 0 ||
+        height <= 0) {
       throw ArgumentError('Item coordinates and dimensions must be valid.');
     }
     if (quarterTurns < 0 || quarterTurns > 3) {
@@ -89,9 +95,14 @@ class FloorPlan {
     required this.height,
     Iterable<PlanItem> items = const [],
   }) : items = List.unmodifiable(items) {
-    if (!width.isFinite || !height.isFinite || width <= 0 || height <= 0 ||
-        width > 10000 || height > 10000) {
-      throw ArgumentError('Canvas dimensions must be between 0 and 10000 units.');
+    if (!width.isFinite ||
+        !height.isFinite ||
+        width <= 0 ||
+        height <= 0 ||
+        width > 10000 ||
+        height > 10000) {
+      throw ArgumentError(
+          'Canvas dimensions must be between 0 and 10000 units.');
     }
     final ids = <String>{};
     for (final item in this.items) {

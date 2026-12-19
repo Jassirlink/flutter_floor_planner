@@ -9,7 +9,8 @@ class FloorPlanController extends ChangeNotifier {
   FloorPlanController({required FloorPlan plan, this.gridSize = 20})
       : _plan = plan {
     if (!gridSize.isFinite || gridSize < 4) {
-      throw ArgumentError.value(gridSize, 'gridSize', 'Must be at least 4 logical units.');
+      throw ArgumentError.value(
+          gridSize, 'gridSize', 'Must be at least 4 logical units.');
     }
   }
 

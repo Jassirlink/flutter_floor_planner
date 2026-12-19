@@ -38,7 +38,10 @@ class _FloorPlanCanvasState extends State<FloorPlanCanvas> {
   PlanItem? _hit(Offset point) {
     for (final item in widget.controller.plan.items.reversed) {
       final rect = Rect.fromLTWH(
-        item.x, item.y, item.visibleWidth, item.visibleHeight,
+        item.x,
+        item.y,
+        item.visibleWidth,
+        item.visibleHeight,
       );
       if (rect.contains(point)) return item;
     }
@@ -59,7 +62,9 @@ class _FloorPlanCanvasState extends State<FloorPlanCanvas> {
     if (point == null || offset == null) return;
     final target = point - offset;
     widget.controller.moveSelected(
-      target.dx, target.dy, snap: widget.snapToGrid,
+      target.dx,
+      target.dy,
+      snap: widget.snapToGrid,
     );
   }
 

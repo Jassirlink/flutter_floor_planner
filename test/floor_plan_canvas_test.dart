@@ -7,8 +7,13 @@ void main() {
     final controller = FloorPlanController(
       plan: FloorPlan(width: 300, height: 200, items: [
         PlanItem(
-          id: 'chair', label: 'Chair', kind: PlanItemKind.furniture,
-          x: 20, y: 20, width: 80, height: 40,
+          id: 'chair',
+          label: 'Chair',
+          kind: PlanItemKind.furniture,
+          x: 20,
+          y: 20,
+          width: 80,
+          height: 40,
         ),
       ]),
     );
