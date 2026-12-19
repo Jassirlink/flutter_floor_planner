@@ -36,15 +36,30 @@ flutter run
 The example includes Dart source and a pubspec; generate the platform wrappers
 once on your development machine. Select an emulator or connected device first.
 
-## Use the package in a local app
+## Installation
 
-Until the package is published, add a path dependency to your app's pubspec:
+When version 0.1.0 is available on pub.dev, add it in your Flutter application:
+
+```sh
+flutter pub add flutter_floor_planner
+```
+
+Or declare the following in your app's pubspec:
+
+```yaml
+dependencies:
+  flutter_floor_planner: ^0.1.0
+```
+
+To preview unpublished source from a local checkout instead, use a path dependency:
 
 ```yaml
 dependencies:
   flutter_floor_planner:
     path: ../flutter_floor_planner
 ```
+
+## Basic usage
 
 Then import and embed the canvas in a bounded widget (for example an Expanded
 inside a Column). Create the controller in initState and dispose it with the
@@ -94,7 +109,7 @@ JSON storage is left to the integrating application.
 
 ## Development and publishing
 
-This is source-only starter code. Run the test and analyzer commands before
+This initial release is intended for lightweight, rectangular 2D layouts. Run the test and analyzer commands before
 tagging a release. Verify the package name on pub.dev, confirm the repository
 URL and license, review every file for private information, and run:
 
@@ -103,7 +118,9 @@ dart pub publish --dry-run
 ```
 
 Publish only after reviewing the complete dry-run output and confirming all
-tests pass. A successful dry-run is not itself a publication.
+tests pass. A successful dry-run is not itself a publication. First publication
+requires a pub.dev account. In a clean checkout, an authorized maintainer can
+run `dart pub publish` and review the confirmation.
 
 ## Contributing
 

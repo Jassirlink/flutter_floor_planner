@@ -17,5 +17,15 @@ jobs:
       - run: flutter pub get
         working-directory: example
       - run: dart format lib test example/lib
+      - name: Show formatting changes
+        run: git --no-pager diff --no-color -- lib test example/lib
       - run: flutter analyze
       - run: flutter test
+      - name: Restore committed files before validation
+        run: git restore -- lib test example/lib
+      - name: Check pub.dev package registry
+        run: |
+          status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' https://pub.dev/api/packages/flutter_floor_planner)
+          echo "Package registry response: $status"
+      - name: Validate publication (no upload)
+        run: dart pub publish --dry-run

@@ -3,6 +3,12 @@ description: A Flutter canvas and controller for interactive 2D floor plans, roo
 version: 0.1.0
 repository: https://github.com/Jassirlink/flutter_floor_planner
 issue_tracker: https://github.com/Jassirlink/flutter_floor_planner/issues
+topics:
+  - floor-plan
+  - interior-design
+  - canvas
+  - drag-and-drop
+  - diagram
 environment:
   sdk: '>=3.4.0 <4.0.0'
   flutter: '>=3.22.0'
