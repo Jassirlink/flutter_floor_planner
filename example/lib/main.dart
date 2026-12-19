@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_floor_planner/flutter_floor_planner.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const PlannerExample());
 
@@ -11,7 +11,6 @@ class PlannerExample extends StatelessWidget {
         title: 'Floor Planner',
         theme: ThemeData(
           colorSchemeSeed: const Color(0xff1465d8),
-          useMaterial3: true,
         ),
         home: const PlannerScreen(),
       );

@@ -14,7 +14,10 @@ items on a logical canvas, not construction-grade CAD or 3D rendering.
 
 ## Try the example locally
 
-Use Flutter 3.22+ with Dart 3.4+. From this folder:
+The reusable package targets Flutter 3.22+ and Dart 3.4+ without a Material
+UI dependency. The example app uses the standalone Material UI package and
+requires Flutter 3.47+ with Dart 3.12+. Use a current stable Flutter SDK to
+run all repository checks. From this folder:
 
 ```sh
 flutter pub get
@@ -48,7 +51,7 @@ inside a Column). Create the controller in initState and dispose it with the
 owning widget.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_floor_planner/flutter_floor_planner.dart';
 
 final controller = FloorPlanController(

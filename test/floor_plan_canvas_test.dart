@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_floor_planner/flutter_floor_planner.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -12,9 +12,10 @@ void main() {
         ),
       ]),
     );
-    await tester.pumpWidget(MaterialApp(
-      home: Scaffold(
-        body: Center(
+    await tester.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: Center(
           child: SizedBox(
             width: 300,
             height: 200,
@@ -22,7 +23,7 @@ void main() {
           ),
         ),
       ),
-    ));
+    );
     await tester.tap(find.text('Chair'));
     await tester.pump();
     expect(controller.selectedId, 'chair');

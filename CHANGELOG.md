@@ -5,3 +5,4 @@
 - Interactive layout canvas and sample app.
 - Versioned JSON serialization.
 - Model, controller and widget test cases.
+- Use Flutter core widgets in the reusable canvas and widget test; migrate the example to the standalone Material UI package for current Flutter releases.
