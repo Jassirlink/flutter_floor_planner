@@ -1,0 +1,15 @@
+name: flutter_floor_planner
+description: A Flutter canvas and controller for interactive 2D floor plans, room layouts, and furniture placement.
+version: 0.1.0
+repository: https://github.com/Jassirlink/flutter_floor_planner
+issue_tracker: https://github.com/Jassirlink/flutter_floor_planner/issues
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+  flutter: '>=3.22.0'
+dependencies:
+  flutter:
+    sdk: flutter
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
